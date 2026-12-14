@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eugen Berzani — Network Engineer &amp; Technical Coordinator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ink: '#0F172A',
+            slateText: '#475569',
+            borderHairline: '#E2E8F0',
+            surfaceSubtle: '#F8FAFC',
+            techBlue: '#2563EB',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle architectural packet trace on active SVG routing link */
+    @keyframes traceFlow {
+      0% { stroke-dashoffset: 36; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .route-trace {
+      stroke-dasharray: 4 8;
+      animation: traceFlow 1.8s linear infinite;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .reveal-panel {
+      animation: fadeSlideIn 0.22s ease-out forwards;
+    }
+
+    /* Clean Print Stylesheet: expands all sections automatically for PDF export */
+    @media print {
+      @page {
+        margin: 14mm 16mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-always-show {
+        display: block !important;
+      }
+      .print-grid-show {
+        display: grid !important;
+      }
+      .print-clean-card {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+      .print-section-divider {
+        border-bottom: 1px solid #CBD5E1 !important;
+        padding-bottom: 12pt !important;
+        margin-bottom: 14pt !important;
+      }
+      .print-role-block {
+        opacity: 1 !important;
+        border-left: 2px solid #CBD5E1 !important;
+        background: transparent !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0F172A] selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Minimal Toast Notification -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Header -->
+  <header class="border-b border-[#E2E8F0] bg-white">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 py-8 sm:py-9">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-5">
+        
+        <!-- Identity & Contact Metadata -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
+              EUGEN BERZANI
+            </h1>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-blue-50 text-[#2563EB] border border-blue-200/80">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]"></span>
+              CCNP Enterprise (ENARSI)
+            </span>
+          </div>
+
+          <p class="text-sm sm:text-base font-medium text-[#475569]">
+            Network Engineer &amp; Technical Coordinator
+          </p>
+
+          <div class="pt-0.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs sm:text-sm font-mono text-[#475569]">
+            <span>Virginia Beach, VA, USA</span>
+            <span class="text-slate-300">|</span>
+            <a href="tel:+17572025376" class="hover:text-[#2563EB] transition">+1 757 202 5376</a>
+            <span class="text-slate-300">|</span>
+            <a href="mailto:eberzani@gmail.com" class="hover:text-[#2563EB] transition">eberzani@gmail.com</a>
+          </div>
+        </div>
+
+        <!-- Restrained Action Buttons -->
+        <div class="no-print flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="copyAllContact()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-[#0F172A] bg-white hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-slate-300 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-[#475569]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>Copy Contact</span>
+          </button>
+
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-[#2563EB] hover:bg-blue-700 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>Print / PDF</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-4xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-8">
+
+    <!-- Interactive Topology & Section Triggers (Always visible on screen, hidden in print) -->
+    <section class="no-print space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="font-mono text-xs text-[#475569]">
+          Select a network node or section below to inspect details.
+        </p>
+        <button id="btn-reset-view" onclick="resetToBlankSlate()" class="hidden px-2.5 py-1 rounded-md font-mono text-xs border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] hover:border-slate-300 transition cursor-pointer">
+          Clear / Reset
+        </button>
+      </div>
+
+      <!-- Clean Uncluttered SVG Topology Canvas -->
+      <div class="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]/50 p-4 sm:p-6">
+        <svg viewBox="0 0 720 270" class="w-full h-auto max-h-[260px] select-none" role="img" aria-label="Career Network Topology Diagram">
+          <defs>
+            <pattern id="arch-dots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1" fill="#CBD5E1" fill-opacity="0.5" />
+            </pattern>
+          </defs>
+          <rect width="720" height="270" fill="url(#arch-dots)" rx="8" />
+
+          <!-- Clean Hairline Connector Links (No Clipped Text Labels) -->
+          <!-- AS-EDU-CERT (115, 200) -> AS-AAF-ASNI (165, 75) -->
+          <line x1="115" y1="200" x2="165" y2="75" stroke="#CBD5E1" stroke-width="1.5" />
+          <!-- AS-AAF-ASNI (165, 75) -> AS-AMFORI (325, 195) -->
+          <line x1="165" y1="75" x2="325" y2="195" stroke="#CBD5E1" stroke-width="1.5" />
+          <!-- AS-AMFORI (325, 195) -> AS-CISCO-TAC (430, 75) -->
+          <line x1="325" y1="195" x2="430" y2="75" stroke="#CBD5E1" stroke-width="1.5" />
+          <!-- AS-EDU-CERT (115, 200) -> AS-CISCO-TAC (430, 75) -->
+          <line x1="115" y1="200" x2="430" y2="75" stroke="#CBD5E1" stroke-width="1.25" stroke-dasharray="4 4" />
+          <!-- AS-CISCO-TAC (430, 75) -> AS-ENTSOE (595, 175) -->
+          <line x1="430" y1="75" x2="595" y2="175" stroke="#93C5FD" stroke-width="1.75" />
+          <line x1="430" y1="75" x2="595" y2="175" stroke="#2563EB" stroke-width="1.75" class="route-trace" />
+
+          <!-- NODE 5: AS-EDU-CERT -->
+          <g id="svg-node-edu" onclick="openNodePanel('edu')" class="cursor-pointer" transform="translate(115, 200)">
+            <rect x="-64" y="-23" width="128" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" id="box-edu" />
+            <text y="-4" text-anchor="middle" class="font-mono text-[10px] font-semibold fill-[#0F172A]" id="title-edu">AS-EDU-CERT</text>
+            <text y="11" text-anchor="middle" class="font-mono text-[8.5px] fill-[#475569]">2015–2024 // CCNP</text>
+          </g>
+
+          <!-- NODE 4: AS-AAF-ASNI -->
+          <g id="svg-node-aaf" onclick="openNodePanel('aaf')" class="cursor-pointer" transform="translate(165, 75)">
+            <rect x="-66" y="-23" width="132" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" id="box-aaf" />
+            <text y="-4" text-anchor="middle" class="font-mono text-[10px] font-semibold fill-[#0F172A]" id="title-aaf">AS-AAF-ASNI</text>
+            <text y="11" text-anchor="middle" class="font-mono text-[8.5px] fill-[#475569]">2015–2018 // Tirana</text>
+          </g>
+
+          <!-- NODE 3: AS-AMFORI -->
+          <g id="svg-node-amfori" onclick="openNodePanel('amfori')" class="cursor-pointer" transform="translate(325, 195)">
+            <rect x="-64" y="-23" width="128" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" id="box-amfori" />
+            <text y="-4" text-anchor="middle" class="font-mono text-[10px] font-semibold fill-[#0F172A]" id="title-amfori">AS-AMFORI</text>
+            <text y="11" text-anchor="middle" class="font-mono text-[8.5px] fill-[#475569]">2018–2019 // Brussels</text>
+          </g>
+
+          <!-- NODE 2: AS-CISCO-TAC -->
+          <g id="svg-node-cisco" onclick="openNodePanel('cisco')" class="cursor-pointer" transform="translate(430, 75)">
+            <rect x="-70" y="-23" width="140" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" id="box-cisco" />
+            <text y="-4" text-anchor="middle" class="font-mono text-[10px] font-semibold fill-[#0F172A]" id="title-cisco">AS-CISCO-TAC</text>
+            <text y="11" text-anchor="middle" class="font-mono text-[8.5px] fill-[#475569]">2019–2025 // Brussels</text>
+          </g>
+
+          <!-- NODE 1: AS-ENTSOE -->
+          <g id="svg-node-entsoe" onclick="openNodePanel('entsoe')" class="cursor-pointer" transform="translate(595, 175)">
+            <rect x="-70" y="-23" width="140" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" id="box-entsoe" />
+            <text y="-4" text-anchor="middle" class="font-mono text-[10px] font-semibold fill-[#0F172A]" id="title-entsoe">AS-ENTSOE</text>
+            <text y="11" text-anchor="middle" class="font-mono text-[8.5px] fill-[#475569]">2025–2026 // Brussels</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Compact Category Trigger Bar -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openCategory('summary')" id="tab-summary" class="cat-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-white hover:bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0] transition cursor-pointer">
+          Summary
+        </button>
+        <button onclick="openCategory('experience')" id="tab-experience" class="cat-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-white hover:bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0] transition cursor-pointer">
+          Experience
+        </button>
+        <button onclick="openCategory('skills')" id="tab-skills" class="cat-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-white hover:bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0] transition cursor-pointer">
+          Technical Skills
+        </button>
+        <button onclick="openCategory('education')" id="tab-education" class="cat-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-white hover:bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0] transition cursor-pointer">
+          Education &amp; Clearance
+        </button>
+        <button onclick="openCategory('all')" id="tab-all" class="cat-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-white hover:bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0] transition cursor-pointer">
+          Full CV
+        </button>
+      </div>
+    </section>
+
+    <!-- Single Node Inspection Drawer (Hidden until a topology node is clicked) -->
+    <section id="panel-node-detail" class="no-print hidden reveal-panel rounded-xl border border-[#E2E8F0] bg-white p-6 space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E2E8F0] pb-3">
+        <div>
+          <span id="inspector-asn" class="font-mono text-xs font-semibold text-[#2563EB]"></span>
+          <h2 id="inspector-role" class="text-base sm:text-lg font-bold text-[#0F172A] mt-0.5"></h2>
+          <p id="inspector-org" class="text-xs sm:text-sm text-[#475569]"></p>
+        </div>
+        <span id="inspector-period" class="font-mono text-xs text-[#475569]"></span>
+      </div>
+
+      <ul id="inspector-bullets" class="space-y-2 text-sm text-[#0F172A] leading-relaxed">
+        <!-- Populated via JS -->
+      </ul>
+
+      <div class="pt-3 border-t border-[#E2E8F0] flex flex-wrap gap-1.5" id="inspector-tags">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- 1. Professional Summary (Hidden on screen until selected; always visible when printing) -->
+    <section id="section-summary" class="hidden print-always-show print-section-divider reveal-panel space-y-3">
+      <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-[#475569]">
+        Professional Summary
+      </h2>
+      <div class="space-y-3 text-sm sm:text-[15px] text-[#0F172A] leading-relaxed">
+        <p>
+          I am a network engineer with <span class="font-semibold">10 years of experience</span> across enterprise networking, military and civilian infrastructure, and international project coordination. Most recently, I worked in Brussels as a <span class="font-semibold">Communication Network Specialist representing ENTSO-E</span>, coordinating between 40 Transmission System Operators across 36 countries.
+        </p>
+        <p class="text-[#475569]">
+          Across both deeply technical work and project coordination, communication has always been the most important part of the job. I am easy to talk to, welcome constructive criticism, and pay attention to how my colleagues see my work. Keeping my own view in line with theirs makes it easier to work well together and ensures everyone's input is heard.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Professional Experience (Hidden on screen until selected; always visible when printing) -->
+    <section id="section-experience" class="hidden print-always-show print-section-divider reveal-panel space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-[#475569]">
+          Professional Experience
+        </h2>
+        <span id="experience-status" class="no-print font-mono text-xs text-[#475569]">
+          4 positions (2015 – 2026)
+        </span>
+      </div>
+
+      <div id="experience-container" class="space-y-6">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- 3. Core Technical Skills (Hidden on screen until selected; always visible when printing) -->
+    <section id="section-skills" class="hidden print-always-show print-section-divider reveal-panel space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-[#475569]">
+            Core Technical Skills
+          </h2>
+          <p class="no-print text-xs text-[#475569] mt-0.5">
+            Click any skill tag to filter matching roles in Professional Experience.
+          </p>
+        </div>
+
+        <div id="skill-filter-badge" class="no-print hidden items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-mono text-[#2563EB]">
+          <span>Filtered: <strong id="skill-filter-label"></strong></span>
+          <button onclick="clearSkillFilter()" class="hover:text-blue-900 font-semibold cursor-pointer">
+            Clear ×
+          </button>
+        </div>
+      </div>
+
+      <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- 4. Education, Certifications & Additional Information (Hidden on screen until selected; always visible when printing) -->
+    <section id="section-education" class="hidden print-grid-show reveal-panel grid-cols-1 md:grid-cols-2 gap-8 pt-2">
+      
+      <!-- Education & Certifications -->
+      <div class="space-y-4">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-[#475569]">
+          Education &amp; Certifications
+        </h2>
+
+        <div class="space-y-4">
+          <div class="pl-3.5 border-l-2 border-[#2563EB]">
+            <div class="font-mono text-xs text-[#2563EB] font-medium">2024</div>
+            <h3 class="text-sm font-semibold text-[#0F172A] mt-0.5">
+              Cisco Certified Network Professional (CCNP Enterprise - ENARSI)
+            </h3>
+            <p class="text-xs text-[#475569] mt-0.5">Cisco Systems</p>
+          </div>
+
+          <div class="pl-3.5 border-l-2 border-[#E2E8F0]">
+            <div class="font-mono text-xs text-[#475569]">2015</div>
+            <h3 class="text-sm font-semibold text-[#0F172A] mt-0.5">
+              Bachelor of Science (Hons) in Computer Security and Forensics
+            </h3>
+            <p class="text-xs text-[#475569] mt-0.5">University of Greenwich — London, United Kingdom</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional Information -->
+      <div class="space-y-4">
+        <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-[#475569]">
+          Additional Information
+        </h2>
+
+        <div class="space-y-4">
+          <div class="pl-3.5 border-l-2 border-[#E2E8F0]">
+            <div class="font-mono text-xs text-[#475569]">Security Clearance</div>
+            <p class="text-sm font-semibold text-[#0F172A] mt-0.5">
+              Previous NATO SECRET clearance
+            </p>
+            <p class="text-xs text-[#475569] mt-0.5">
+              Held during service with the Albanian Armed Forces
+            </p>
+          </div>
+
+          <div class="pl-3.5 border-l-2 border-[#E2E8F0]">
+            <div class="font-mono text-xs text-[#475569]">Languages</div>
+            <p class="text-sm font-semibold text-[#0F172A] mt-0.5">
+              English (Fluent)
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // Exact CV Data Model
+    const topologyNodes = {
+      entsoe: {
+        id: 'entsoe',
+        asn: 'AS-ENTSOE',
+        role: 'Communication Network Specialist',
+        org: 'ENTSO-E',
+        location: 'Brussels, Belgium',
+        period: 'July 2025 – July 2026',
+        bullets: [
+          'Coordinated two communication network projects across 40 European Transmission System Operators (TSOs) in 36 countries.',
+          'Helped TSOs prepare their networks for a backup satellite communications network under development to support disaster recovery.',
+          'Kept technical documentation up to date and gave regular technical briefings to IT and business teams.'
+        ],
+        tags: [
+          'Satellite Backup Network Planning',
+          'Disaster Recovery Support',
+          'Technical Documentation'
+        ]
+      },
+      cisco: {
+        id: 'cisco',
+        asn: 'AS-CISCO-TAC',
+        role: 'Technical Consulting Engineer (Cisco TAC)',
+        org: 'Cisco Systems',
+        location: 'Brussels, Belgium',
+        period: 'September 2019 – March 2025',
+        bullets: [
+          'Supported and maintained large enterprise networks, focusing on Software-Defined Access (SD-Access), BGP, IS-IS, LISP, VXLAN, Layer 2/3 switching, wireless, and Cisco ISE.',
+          'Configured and checked hardware and software on network and security devices, troubleshooting and isolating faults for 2nd and 3rd-line engineers and end-users.',
+          'Investigated root causes and software defects across Cisco DNA/Catalyst Center, Maglev, Kubernetes, Docker, REST APIs, and JSON integrations.',
+          'Wrote resolution reports and technical documentation so maintenance and troubleshooting steps could be reused.'
+        ],
+        tags: [
+          'Software-Defined Access (SD-Access)',
+          'BGP',
+          'IS-IS',
+          'LISP',
+          'VXLAN',
+          'Routers',
+          'Layer 2/3 Switches',
+          'Wireless Networks',
+          'Cisco ISE',
+          'Cisco DNA/Catalyst Center',
+          'Maglev',
+          'Kubernetes',
+          'Docker',
+          'REST APIs',
+          'JSON',
+          'Hardware and Software Configuration',
+          'Troubleshooting and Isolating Faults',
+          '2nd/3rd-Line Technical Support',
+          'Root-Cause Analysis',
+          'Regular Maintenance',
+          'Technical Documentation'
+        ]
+      },
+      amfori: {
+        id: 'amfori',
+        asn: 'AS-AMFORI',
+        role: 'ICT Help Desk Agent',
+        org: 'amfori',
+        location: 'Brussels, Belgium',
+        period: 'October 2018 – August 2019',
+        bullets: [
+          'Handled Active Directory administration and daily office IT support.',
+          'Set up new hardware, troubleshot network performance issues, and did basic network cabling across two office floors.',
+          'Solved day-to-day user connectivity, hardware, and network issues independently.'
+        ],
+        tags: [
+          'Active Directory',
+          'Hardware Deployment',
+          'Basic Network Cabling',
+          'Troubleshooting and Isolating Faults',
+          'Regular Maintenance'
+        ]
+      },
+      aaf: {
+        id: 'aaf',
+        asn: 'AS-AAF-ASNI',
+        role: 'ICT Network Technician & Team Lead',
+        org: 'ASNI Department, Albanian Armed Forces',
+        location: 'Tirana, Albania',
+        period: 'September 2015 – August 2018',
+        bullets: [
+          'Maintained and troubleshot classified and unclassified military network equipment, including routers, switches, and peripheral hardware.',
+          'Handled hardware setup, routine maintenance, and fault fixing while coordinating technical tasks for the team.',
+          'Provided basic infrastructure support connected to NATO communications activities under standard military procedures.'
+        ],
+        tags: [
+          'Classified and Unclassified Military Networks',
+          'Military and Civilian Teams',
+          'Routers',
+          'Layer 2/3 Switches',
+          'Hardware Deployment',
+          'Hardware and Software Configuration',
+          'Troubleshooting and Isolating Faults',
+          'Regular Maintenance'
+        ]
+      },
+      edu: {
+        id: 'edu',
+        asn: 'AS-EDU-CERT',
+        role: 'CCNP Enterprise (ENARSI) & BSc (Hons)',
+        org: 'Cisco Systems (2024) & University of Greenwich (2015)',
+        location: 'London, United Kingdom',
+        period: '2015 – 2024',
+        bullets: [
+          'Cisco Certified Network Professional (CCNP Enterprise - ENARSI) — Cisco Systems, 2024.',
+          'Bachelor of Science (Hons) in Computer Security and Forensics — University of Greenwich, London, United Kingdom, 2015.'
+        ],
+        tags: [
+          'BGP',
+          'IS-IS',
+          'LISP',
+          'VXLAN',
+          'Software-Defined Access (SD-Access)',
+          'Root-Cause Analysis'
+        ]
+      }
+    };
+
+    const skillGroups = [
+      {
+        category: 'WAN & Routing',
+        items: ['BGP', 'IS-IS', 'LISP', 'VXLAN', 'Software-Defined Access (SD-Access)', 'Satellite Backup Network Planning']
+      },
+      {
+        category: 'Network & Security Hardware',
+        items: ['Routers', 'Layer 2/3 Switches', 'Wireless Networks', 'Cisco ISE', 'Cisco DNA/Catalyst Center', 'Basic Network Cabling']
+      },
+      {
+        category: 'Operations & Support',
+        items: ['Hardware and Software Configuration', 'Troubleshooting and Isolating Faults', '2nd/3rd-Line Technical Support', 'Root-Cause Analysis', 'Regular Maintenance', 'Technical Documentation', 'Disaster Recovery Support']
+      },
+      {
+        category: 'IT & Platforms',
+        items: ['Active Directory', 'Hardware Deployment', 'Kubernetes', 'Docker', 'Maglev', 'REST APIs', 'JSON']
+      },
+      {
+        category: 'Work Environment',
+        items: ['Military and Civilian Teams', 'Classified and Unclassified Military Networks']
+      }
+    ];
+
+    let activeNodeId = null;
+    let activeCategory = null;
+    let selectedSkill = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Pre-render sections in DOM so print/PDF always has full data, while keeping them hidden on screen initially
+      renderSkills();
+      renderExperience();
+    });
+
+    function copyAllContact() {
+      const contactText = 'Eugen Berzani | Network Engineer & Technical Coordinator | Virginia Beach, VA, USA | +1 757 202 5376 | eberzani@gmail.com';
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = contactText;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('Contact information copied');
+      } catch (e) {
+        showToast('Unable to copy contact details');
+      }
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'px-3.5 py-2 rounded-lg bg-[#0F172A] text-white font-mono text-xs shadow-md transition-opacity duration-300';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2000);
+    }
+
+    function hideAllPanels() {
+      document.getElementById('panel-node-detail').classList.add('hidden');
+      document.getElementById('section-summary').classList.add('hidden');
+      document.getElementById('section-experience').classList.add('hidden');
+      document.getElementById('section-skills').classList.add('hidden');
+      const eduSec = document.getElementById('section-education');
+      eduSec.classList.add('hidden');
+      eduSec.classList.remove('grid');
+    }
+
+    function updateActiveVisuals() {
+      const resetBtn = document.getElementById('btn-reset-view');
+      if (activeNodeId || activeCategory || selectedSkill) {
+        resetBtn.classList.remove('hidden');
+      } else {
+        resetBtn.classList.add('hidden');
+      }
+
+      // Update SVG node highlights
+      Object.keys(topologyNodes).forEach(id => {
+        const box = document.getElementById(`box-${id}`);
+        const title = document.getElementById(`title-${id}`);
+        const isCurrent = id === activeNodeId;
+
+        if (box) {
+          box.setAttribute('fill', isCurrent ? '#EFF6FF' : '#FFFFFF');
+          box.setAttribute('stroke', isCurrent ? '#2563EB' : '#CBD5E1');
+          box.setAttribute('stroke-width', isCurrent ? '2' : '1.5');
+        }
+        if (title) {
+          title.setAttribute('fill', isCurrent ? '#2563EB' : '#0F172A');
+        }
+      });
+
+      // Update Category Button highlights
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isMatch = btn.id === `tab-${activeCategory}`;
+        btn.className = isMatch
+          ? 'cat-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-blue-50 text-[#2563EB] border border-blue-200 font-medium transition cursor-pointer'
+          : 'cat-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-white hover:bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0] transition cursor-pointer';
+      });
+    }
+
+    // Progressive Disclosure: Clicking a Topology Node
+    function openNodePanel(nodeId) {
+      // Toggle off if clicking the already open node
+      if (activeNodeId === nodeId && !activeCategory) {
+        resetToBlankSlate();
+        return;
+      }
+
+      activeNodeId = nodeId;
+      activeCategory = null;
+      selectedSkill = null;
+      hideAllPanels();
+
+      const node = topologyNodes[nodeId];
+      if (!node) return;
+
+      document.getElementById('inspector-asn').textContent = node.asn;
+      document.getElementById('inspector-period').textContent = node.period;
+      document.getElementById('inspector-role').textContent = node.role;
+      document.getElementById('inspector-org').textContent = `${node.org} — ${node.location}`;
+
+      document.getElementById('inspector-bullets').innerHTML = node.bullets.map(b => `
+        <li class="flex items-start gap-2.5">
+          <span class="text-[#2563EB] font-mono text-xs mt-0.5">•</span>
+          <span>${b}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('inspector-tags').innerHTML = node.tags.map(t => `
+        <button onclick="filterBySkill('${t.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-md bg-[#F8FAFC] hover:bg-blue-50 border border-[#E2E8F0] hover:border-blue-200 font-mono text-[11px] text-[#475569] hover:text-[#2563EB] transition cursor-pointer">
+          ${t}
+        </button>
+      `).join('');
+
+      document.getElementById('panel-node-detail').classList.remove('hidden');
+      updateActiveVisuals();
+    }
+
+    // Progressive Disclosure: Clicking a Category Button
+    function openCategory(cat) {
+      // Toggle off if clicking the already active category
+      if (activeCategory === cat && !activeNodeId) {
+        resetToBlankSlate();
+        return;
+      }
+
+      activeNodeId = null;
+      activeCategory = cat;
+      hideAllPanels();
+
+      if (cat === 'summary') {
+        document.getElementById('section-summary').classList.remove('hidden');
+      } else if (cat === 'experience') {
+        renderExperience();
+        document.getElementById('section-experience').classList.remove('hidden');
+      } else if (cat === 'skills') {
+        renderSkills();
+        document.getElementById('section-skills').classList.remove('hidden');
+      } else if (cat === 'education') {
+        const eduSec = document.getElementById('section-education');
+        eduSec.classList.remove('hidden');
+        eduSec.classList.add('grid');
+      } else if (cat === 'all') {
+        renderSkills();
+        renderExperience();
+        document.getElementById('section-summary').classList.remove('hidden');
+        document.getElementById('section-experience').classList.remove('hidden');
+        document.getElementById('section-skills').classList.remove('hidden');
+        const eduSec = document.getElementById('section-education');
+        eduSec.classList.remove('hidden');
+        eduSec.classList.add('grid');
+      }
+
+      updateActiveVisuals();
+    }
+
+    // Return to Blank-Slate Minimal View
+    function resetToBlankSlate() {
+      activeNodeId = null;
+      activeCategory = null;
+      selectedSkill = null;
+      const badge = document.getElementById('skill-filter-badge');
+      badge.classList.add('hidden');
+      badge.classList.remove('inline-flex');
+      hideAllPanels();
+      updateActiveVisuals();
+    }
+
+    // Interactive Core Technical Skills
+    function renderSkills() {
+      const container = document.getElementById('skills-container');
+      container.innerHTML = skillGroups.map(group => `
+        <div class="p-4 rounded-xl border border-[#E2E8F0] bg-white print-clean-card">
+          <h3 class="font-mono text-xs font-semibold text-[#0F172A] mb-2.5">
+            ${group.category}
+          </h3>
+          <div class="flex flex-wrap gap-1.5">
+            ${group.items.map(skill => {
+              const active = selectedSkill === skill;
+              const style = active
+                ? 'bg-[#2563EB] text-white border-[#2563EB] font-medium'
+                : 'bg-white hover:bg-[#F8FAFC] text-[#475569] hover:text-[#0F172A] border-[#E2E8F0]';
+              return `
+                <button onclick="filterBySkill('${skill.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-md border font-mono text-[11px] transition cursor-pointer ${style}">
+                  ${skill}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterBySkill(skill) {
+      if (selectedSkill === skill) {
+        clearSkillFilter();
+        return;
+      }
+      selectedSkill = skill;
+      activeNodeId = null;
+      activeCategory = 'experience';
+
+      hideAllPanels();
+      renderSkills();
+      renderExperience();
+
+      const badge = document.getElementById('skill-filter-badge');
+      document.getElementById('skill-filter-label').textContent = skill;
+      badge.classList.remove('hidden');
+      badge.classList.add('inline-flex');
+
+      document.getElementById('section-skills').classList.remove('hidden');
+      document.getElementById('section-experience').classList.remove('hidden');
+      updateActiveVisuals();
+    }
+
+    function clearSkillFilter() {
+      selectedSkill = null;
+      const badge = document.getElementById('skill-filter-badge');
+      badge.classList.add('hidden');
+      badge.classList.remove('inline-flex');
+
+      renderSkills();
+      renderExperience();
+      updateActiveVisuals();
+    }
+
+    // Render Professional Experience
+    function renderExperience() {
+      const roleIds = ['entsoe', 'cisco', 'amfori', 'aaf'];
+      const container = document.getElementById('experience-container');
+      let matchCount = 0;
+
+      container.innerHTML = roleIds.map(id => {
+        const item = topologyNodes[id];
+        const isHighlighted = selectedSkill ? item.tags.includes(selectedSkill) : true;
+        if (isHighlighted) matchCount++;
+
+        const opacityClass = isHighlighted ? 'opacity-100' : 'opacity-30';
+        const borderAccent = (isHighlighted && selectedSkill)
+          ? 'border-l-2 border-[#2563EB] bg-blue-50/20'
+          : 'border-l-2 border-[#E2E8F0]';
+
+        return `
+          <article class="print-role-block pl-4 sm:pl-5 py-1 ${borderAccent} ${opacityClass} transition-all duration-200">
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <div>
+                <h3 class="text-base font-bold text-[#0F172A]">
+                  ${item.role}
+                </h3>
+                <div class="text-sm font-medium text-[#475569]">
+                  ${item.org} — ${item.location}
+                </div>
+              </div>
+              <span class="font-mono text-xs text-[#475569] shrink-0">
+                ${item.period}
+              </span>
+            </div>
+
+            <ul class="mt-3 space-y-1.5 text-sm text-[#0F172A] leading-relaxed">
+              ${item.bullets.map(b => `
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#475569] select-none">•</span>
+                  <span>${b}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </article>
+        `;
+      }).join('');
+
+      const statusEl = document.getElementById('experience-status');
+      if (selectedSkill) {
+        statusEl.textContent = `${matchCount} of 4 roles match "${selectedSkill}"`;
+      } else {
+        statusEl.textContent = '4 positions (2015 – 2026)';
+      }
+    }
+  </script>
+</body>
+</html>
